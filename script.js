@@ -1,9 +1,9 @@
 // Replace this with the deployed Google Apps Script web app URL.
 const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz8gRwq7_7W1XMkirg1s8ErzfnrwzTB38DemdvpjCqQfhQN6zYRK5dFmkRauREMOEZg/exec";
+const STAFF_PIN = "2648444422228888";
 const searchForm = document.querySelector("#search-form");
 const sheetSelect = document.querySelector("#sheet-name");
 const telephoneInput = document.querySelector("#telephone");
-const pinInput = document.querySelector("#staff-pin");
 const searchButton = document.querySelector("#search-button");
 const resultContent = document.querySelector("#result-content");
 const resultsHeading = document.querySelector("#results-heading");
@@ -16,7 +16,6 @@ searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const sheetName = sheetSelect.value;
   const telephone = telephoneInput.value.trim();
-  const pin = pinInput.value.trim();
 
   if (!sheetName) {
     sheetSelect.focus();
@@ -30,12 +29,6 @@ searchForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (!pin) {
-    pinInput.focus();
-    showNotice("Enter the staff access code", "Ask your event administrator for the staff access code.");
-    return;
-  }
-
   if (!isConfiguredEndpoint(API_ENDPOINT)) {
     showNotice(
       "Search isn't connected yet",
@@ -45,7 +38,7 @@ searchForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  await findGuest(telephone, sheetName, pin);
+  await findGuest(telephone, sheetName, STAFF_PIN);
 });
 
 function isConfiguredEndpoint(endpoint) {
