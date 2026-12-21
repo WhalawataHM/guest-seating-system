@@ -31,6 +31,21 @@ body {
     var(--page);
 }
 
+.snowfall {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, rgba(255, 255, 255, 0.8) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 90px 120px, rgba(220, 237, 247, 0.75) 98%, transparent),
+    radial-gradient(2px 2px at 170px 70px, rgba(255, 255, 255, 0.65) 98%, transparent);
+  background-size: 230px 230px, 170px 170px, 310px 310px;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: snowfall 22s linear infinite;
+}
+
 button,
 input {
   font: inherit;
@@ -44,11 +59,65 @@ input:focus-visible {
 }
 
 .page-shell {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: min(100% - 64px, 1120px);
   min-height: 100vh;
   margin: 0 auto;
+}
+
+.holiday-lights {
+  position: relative;
+  display: flex;
+  height: 30px;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 8px 3% 0;
+}
+
+.holiday-lights::before {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  left: 0;
+  height: 18px;
+  border-top: 1px solid rgba(208, 220, 199, 0.35);
+  border-radius: 50%;
+  content: "";
+}
+
+.holiday-lights span {
+  position: relative;
+  display: block;
+  width: 9px;
+  height: 13px;
+  border-radius: 45% 45% 50% 50%;
+  box-shadow: 0 0 12px currentColor;
+  animation: bulb-glow 2.4s ease-in-out infinite alternate;
+}
+
+.holiday-lights span:nth-child(4n + 1) {
+  color: #ffd76b;
+  background: #ffd76b;
+}
+
+.holiday-lights span:nth-child(4n + 2) {
+  color: #fa7d79;
+  background: #fa7d79;
+  animation-delay: -0.8s;
+}
+
+.holiday-lights span:nth-child(4n + 3) {
+  color: #8ed69c;
+  background: #8ed69c;
+  animation-delay: -1.6s;
+}
+
+.holiday-lights span:nth-child(4n) {
+  color: #88c8ff;
+  background: #88c8ff;
+  animation-delay: -1.2s;
 }
 
 .topbar {
@@ -586,6 +655,21 @@ h1 span {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes snowfall {
+  to {
+    background-position: 55px 230px, -40px 170px, 75px 310px;
+  }
+}
+
+@keyframes bulb-glow {
+  from {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 1;
   }
 }
 
