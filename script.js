@@ -153,11 +153,6 @@ function showGuest(guests) {
   seatingTitle.textContent = "Seating numbers";
   seatingHeader.append(seatingTitle);
 
-  const seatCount = document.createElement("span");
-  seatCount.className = "seat-count";
-  seatCount.textContent = `${seatingNumbers.length} ${seatingNumbers.length === 1 ? "seat" : "seats"}`;
-  seatingHeader.append(seatCount);
-
   const seatGrid = document.createElement("div");
   seatGrid.className = "seat-grid";
 
@@ -167,19 +162,15 @@ function showGuest(guests) {
     noSeats.textContent = "No seating numbers are listed for this guest.";
     seatGrid.append(noSeats);
   } else {
-    seatingNumbers.forEach((seat, index) => {
+    seatingNumbers.forEach((seat) => {
       const seatCard = document.createElement("div");
       seatCard.className = "seat-card";
-
-      const label = document.createElement("span");
-      label.className = "seat-card-label";
-      label.textContent = `Seat ${index + 1}`;
 
       const number = document.createElement("span");
       number.className = "seat-card-number";
       number.textContent = seat;
 
-      seatCard.append(label, number);
+      seatCard.append(number);
       seatGrid.append(seatCard);
     });
   }
