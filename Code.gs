@@ -101,6 +101,10 @@ function doPost(e) {
       }
     });
 
+    if (guest) {
+      guest.paxCount = guest.remarks.join(", ");
+    }
+
     return jsonOutput_({
       success: true,
       guests: guest ? [guest] : []

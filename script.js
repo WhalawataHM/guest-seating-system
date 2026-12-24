@@ -1,5 +1,5 @@
 // Replace this with the deployed Google Apps Script web app URL.
-const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz8gRwq7_7W1XMkirg1s8ErzfnrwzTB38DemdvpjCqQfhQN6zYRK5dFmkRauREMOEZg/exec";
+const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBqCyzy-NJgtszY6b2nWe50kP7CXLZGxinRxzpl_CDbgGUlqGFOOxutN0IjzsgiiwQ/exec";
 const STAFF_PIN = "2648444422228888";
 const searchForm = document.querySelector("#search-form");
 const sheetSelect = document.querySelector("#sheet-name");
@@ -123,6 +123,15 @@ function showGuest(guests) {
       ),
     ),
   ];
+  const paxCounts = [
+    ...new Set(
+      guests.flatMap((guest) =>
+        normalizeRemarks(
+          guest.paxCount ?? guest.remarks ?? guest.remark ?? guest["Remarks"] ?? [],
+        ),
+      ),
+    ),
+  ];
 
   resultsHeading.textContent = "Guest found";
   resultsBadge.textContent = "GUEST FOUND";
@@ -135,16 +144,19 @@ function showGuest(guests) {
   summary.append(
     createDetail("Guest name", name),
     createDetail("Telephone", telephone),
+    createDetail("Pax Count", paxCounts.length > 0 ? paxCounts.join(", ") : "No pax count"),
   );
 
   const seatingHeader = document.createElement("div");
   seatingHeader.className = "seating-header";
   const seatingTitle = document.createElement("h3");
   seatingTitle.textContent = "Seating numbers";
+  seatingHeader.append(seatingTitle);
+
   const seatCount = document.createElement("span");
   seatCount.className = "seat-count";
   seatCount.textContent = `${seatingNumbers.length} ${seatingNumbers.length === 1 ? "seat" : "seats"}`;
-  seatingHeader.append(seatingTitle, seatCount);
+  seatingHeader.append(seatCount);
 
   const seatGrid = document.createElement("div");
   seatGrid.className = "seat-grid";
@@ -181,6 +193,13 @@ function normalizeSeatingNumbers(value) {
   return seats
     .flatMap((seat) => (typeof seat === "string" ? seat.split(",") : [seat]))
     .map((seat) => String(seat ?? "").trim())
+    .filter(Boolean);
+}
+
+function normalizeRemarks(value) {
+  const remarks = Array.isArray(value) ? value : [value];
+  return remarks
+    .map((remark) => String(remark ?? "").trim())
     .filter(Boolean);
 }
 

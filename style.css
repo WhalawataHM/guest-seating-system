@@ -522,7 +522,7 @@ h1 span {
 
 .guest-summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(160px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 0.7fr) minmax(180px, 1fr);
   gap: 22px;
   padding-bottom: 22px;
 }
@@ -548,8 +548,9 @@ h1 span {
 
 .seating-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -561,8 +562,19 @@ h1 span {
 }
 
 .seat-count {
+  margin-left: auto;
   color: var(--muted);
   font-size: 11px;
+}
+
+.pax-count {
+  padding: 5px 8px;
+  color: var(--green);
+  background: rgba(182, 224, 138, 0.08);
+  border: 1px solid rgba(182, 224, 138, 0.16);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .seat-grid {
