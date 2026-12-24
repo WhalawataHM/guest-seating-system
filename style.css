@@ -561,12 +561,6 @@ h1 span {
   font-weight: 600;
 }
 
-.seat-count {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 11px;
-}
-
 .pax-count {
   padding: 5px 8px;
   color: var(--green);
@@ -589,16 +583,6 @@ h1 span {
   background: linear-gradient(140deg, rgba(182, 224, 138, 0.09), rgba(182, 224, 138, 0.035));
   border: 1px solid rgba(182, 224, 138, 0.18);
   border-radius: 11px;
-}
-
-.seat-card-label {
-  display: block;
-  margin-bottom: 5px;
-  color: #9ca895;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
 }
 
 .seat-card-number {
